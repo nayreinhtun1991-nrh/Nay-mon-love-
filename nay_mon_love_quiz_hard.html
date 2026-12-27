@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nay Mon ❤️ အချစ်ဂိမ်း</title>
+<style>
+:root{--bg:#120b12;--card:#211522;--pink:#ff72b6;--light:#ffe8f3;--muted:#cdb8c8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--light);font-family:"Noto Sans Myanmar","Myanmar Text",sans-serif;background:radial-gradient(circle at top,#48213d 0,#1a101b 48%,#09070a 100%)}
+.wrap{width:100%;max-width:620px}.top{text-align:center;margin-bottom:18px}.heart{font-size:34px;animation:beat 1.2s infinite}h1{font-size:clamp(23px,5vw,32px);margin:8px 0;color:#ffb5d7}.subtitle{color:var(--muted);font-size:14px}.card{background:rgba(33,21,34,.96);border:1px solid #6e3d60;border-radius:22px;padding:24px;box-shadow:0 15px 45px #0008}.progress{height:7px;background:#493346;border-radius:10px;overflow:hidden;margin-bottom:20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff72b6,#ffd0e7);transition:width .3s}.count{color:#ffb5d7;font-size:13px;margin-bottom:12px}.question{font-size:clamp(19px,4vw,24px);line-height:1.6;margin:0 0 20px}.answers{display:grid;gap:11px}button{font:inherit;cursor:pointer}.choice{text-align:left;color:var(--light);background:#322237;border:1px solid #684765;border-radius:14px;padding:14px 16px;line-height:1.5;transition:.2s}.choice:hover{border-color:var(--pink);background:#432941;transform:translateY(-1px)}.choice.correct{border-color:#7be0a4;background:#173b2b}.choice.wrong{border-color:#ff8c9b;background:#4a202b}.feedback{min-height:42px;margin:15px 0 0;color:#ffc3df;line-height:1.5}.next{display:none;width:100%;border:0;border-radius:14px;padding:14px;color:#25101e;font-weight:bold;background:linear-gradient(90deg,#ff72b6,#ffd0e7);margin-top:10px}.final{text-align:center;line-height:1.8}.final h2{color:#ffb5d7}.final p{font-size:17px}.restart{background:#322237;color:var(--light);border:1px solid #684765;border-radius:12px;padding:12px 20px;margin-top:12px}footer{text-align:center;color:#987d92;font-size:12px;margin-top:14px}@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><div class="heart">❤️</div><h1>မောင်နဲ့ မွန်တို့ရဲ့ အချစ်ဂိမ်း</h1><div class="subtitle">မောင့်အကြောင်း ဘယ်လောက်သိလဲ။ သေချာစဉ်းစားပြီး အဖြေရွေးနော် 💕</div></div>
+<main class="card" id="game"><div class="progress"><div class="bar" id="bar"></div></div><div class="count" id="count"></div><h2 class="question" id="question"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="next" id="next">နောက်မေးခွန်း ❤️</button></main>
+<footer>Made with love for မွန် ❤️</footer></div>
+<script>
+const quiz=[
+{q:"မောင့်အကြိုက်ဆုံးအရောင်က ဘာလဲ။",a:"အနက်ရောင်",opts:["အနက်ရောင်","မီးခိုးရောင်","အပြာရင့်ရောင်"]},
+{q:"မောင့်မွေးနေ့၊ မွေးရက်၊ မွေးနံက ဘာလဲ။",a:"၁၉.၁.၁၉၉၁ စနေသား",opts:["၁၉.၁.၁၉၉၁ စနေသား","၁၉.၁.၁၉၉၁ တနင်္ဂနွေသား","၁၉.၁.၁၉၉၂ စနေသား"]},
+{q:"မောင်နဲ့မွန် စတွေ့တုန်းက မွန်က ဘယ်မှာ၊ မောင်က ဘယ်မှာလဲ။",a:"မွန်က စင်္ကာပူ၊ မောင်က ထီလာ",opts:["မွန်က စင်္ကာပူ၊ မောင်က ထီလာ","မွန်က မလေးရှား၊ မောင်က ထီလာ","မွန်က စင်္ကာပူ၊ မောင်က မန္တလေး"]},
+{q:"မွန့်အတွက် မောင်လုပ်ပေးတဲ့ App နဲ့ သီချင်းနာမည်က ဘာလဲ။",a:"Nay Mon / မောင်ချစ်သော မွန့်အတွက်",opts:["Nay Mon / မောင်ချစ်သော မွန့်အတွက်","Nay Mon / မွန့်အတွက် မောင်","Mon Nay / မောင်ချစ်သော မွန့်အတွက်"]},
+{q:"မောင့်ရဲ့ အဖြစ်ချင်ဆုံး အိပ်မက်က ဘာလဲ။",a:"ကိုယ်ပိုင်ခြံထဲ အိမ်ဆောက်၊ အိုးဝေလေးမောင်းပြီး မွန်နဲ့အတူနေဖို့",opts:["ကိုယ်ပိုင်ခြံထဲ အိမ်ဆောက်၊ အိုးဝေလေးမောင်းပြီး မွန်နဲ့အတူနေဖို့","ကိုယ်ပိုင်ခြံထဲ အိမ်ဆောက်ပြီး မွန်နဲ့အတူနေဖို့၊ ဆိုင်ကယ်လေးစီးဖို့","အိမ်လေးဆောက်ပြီး မွန်နဲ့အတူ ခရီးတွေသွားဖို့"]},
+{q:"မောင်တို့ အတူခရီးထွက်ရင် ဘယ်ကိုသွားချင်လဲ။",a:"တောင်တန်းတွေပေါ်နဲ့ ကမ်းခြေ",opts:["တောင်တန်းတွေပေါ်နဲ့ ကမ်းခြေ","တောင်တန်းတွေနဲ့ ရေကန်","ကမ်းခြေနဲ့ မြို့လေးတွေ"]},
+{q:"စခင်မင်ခဲ့တုန်းက မောင်က မွန့်ကို သဘောကျနေခဲ့သလား။",a:"သဘောကျနေတယ်",opts:["ခင်မင်ရုံပဲ ခင်မင်ခဲ့တယ်","သဘောကျနေတယ်","နောက်မှ သဘောကျလာတယ်"]},
+{q:"ဒီဘဝက ခရီးတစ်ခုဆိုရင် မောင်က မွန့်ကို ဘယ်လိုသတ်မှတ်ထားလဲ။",a:"မောင့်ရဲ့ နောက်ဆုံးဘူတာလေး",opts:["မောင့်ရဲ့ နောက်ဆုံးဘူတာလေး","မောင့်ရဲ့ အလှဆုံးခရီးလေး","မောင့်ရဲ့ ဘဝခရီးဖော်လေး"]},
+{q:"ဟိုးအရင်တုန်းက မောင်က မွန့်ကို မထိတထိ လာအီဖူးလား။",a:"အီဖူးတယ်",opts:["ခင်မင်မှုကိုပဲ ပြခဲ့တယ်","အီဖူးတယ်","ချစ်စကားပြောဖူးပေမဲ့ မအီဖူးဘူး"]},
+{q:"မောင်က မွန့်ကို ပလီတဲ့အခါ ကိုယ့်ကိုယ်ကို ဘယ်နာမ်စားသုံးလဲ။",a:"မောင်",opts:["ကိုကို","မောင်","ငါ"]}
+];
+let idx=0,score=0,locked=false;const qEl=document.getElementById("question"),aEl=document.getElementById("answers"),fEl=document.getElementById("feedback"),nEl=document.getElementById("next"),cEl=document.getElementById("count"),bEl=document.getElementById("bar");
+function show(){locked=false;let item=quiz[idx];cEl.textContent=`မေးခွန်း ${idx+1} / ${quiz.length}`;bEl.style.width=(idx/quiz.length*100)+"%";qEl.textContent=item.q;aEl.innerHTML="";fEl.textContent="";nEl.style.display="none";item.opts.forEach(opt=>{let btn=document.createElement("button");btn.className="choice";btn.textContent=opt;btn.onclick=()=>answer(btn,opt,item.a);aEl.appendChild(btn);});}
+function answer(btn,opt,correct){if(locked)return;locked=true;[...aEl.children].forEach(x=>x.disabled=true);if(opt===correct){score++;btn.classList.add("correct");fEl.textContent="မှန်တယ် ❤️ မောင့်အကြောင်း သိပ်သိတာပဲ။";}else{btn.classList.add("wrong");[...aEl.children].find(x=>x.textContent===correct)?.classList.add("correct");fEl.textContent="အဖြေမှန်က — "+correct+" ❤️";}nEl.textContent=idx===quiz.length-1?"အဖြေတွေ ပြီးပြီ ❤️":"နောက်မေးခွန်း ❤️";nEl.style.display="block";}
+nEl.onclick=()=>{idx++;if(idx<quiz.length){show();return;}document.getElementById("game").innerHTML=`<div class="final"><div class="heart">💗</div><h2>ဂိမ်းလေး ပြီးသွားပြီ</h2><p>မွန်က ${quiz.length} ခုထဲက ${score} ခု မှန်ခဲ့တယ်။</p><p>အဖြေတွေထက် ပိုအရေးကြီးတာက<br><strong>မောင့်ရဲ့ နောက်ဆုံးဘူတာလေးက မွန်ပဲ ❤️</strong></p><p>တစ်နေ့ ကိုယ်ပိုင်ခြံလေးထဲမှာ အိမ်လေးဆောက်ပြီး<br>အိုးဝေလေးမောင်းကာ မွန်နဲ့ အတူနေချင်တယ်။</p><button class="restart" onclick="location.reload()">ပြန်ကစားမယ် 💕</button></div>`;};show();
+</script></body></html>
